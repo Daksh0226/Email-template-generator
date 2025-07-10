@@ -33,7 +33,7 @@ export class UserService extends BaseService<IUser> {
       throw new Error("JWT secret not configured");
     }
 
-    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
+    const token = jwt.sign({ id: user._id, name: user.name }, process.env.JWT_SECRET, {
       expiresIn: '1h',
     });
 

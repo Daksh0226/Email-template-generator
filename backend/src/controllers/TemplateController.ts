@@ -1,39 +1,73 @@
-import { Request, Response } from 'express';
+// src/controllers/TemplateController.ts
+import { Response } from 'express';
 import { TemplateService } from '../services/TemplateService';
+import { AuthenticatedRequest } from '../middleware/auth';
 
 const service = new TemplateService();
 
 export class TemplateController {
-  static async create(req: Request, res: Response): Promise<void> {
-    const { projectId } = req.params;
-    if (!projectId) {
-      res.status(400).json({ message: "projectId is required" });
-      return;
-    }
+  // CREATE a new template inside a project
+  static async create(req: AuthenticatedRequest, res: Response): Promise<void> {
+    try {
+      const { projectId } = req.params;
+      const user = req.user;
 
-    const template = await service.create({ ...req.body, projectId });
-    res.status(201).json(template);
+      if (!projectId || !user?.id || !user?.name) {
+        res.status(400).json({ message: "projectId and user info are required" });
+        return;
+      }
+
+      const template = await service.create({
+        ...req.body,
+        projectId,
+        _userInfo: {
+          id: user.id,
+          name: user.name,
+        },
+      });
+
+      res.status(201).json(template);
+    } catch (error) {
+      console.error('Error creating template:', error);
+      res.status(500).json({ message: 'Failed to create template' });
+    }
   }
 
-  static async getAll(req: Request, res: Response): Promise<void> {
-    const { projectId } = req.params;
-    if (!projectId) {
-      res.status(400).json({ message: "projectId is required" });
-      return;
-    }
+  // GET all templates under a project for the logged-in user
+  static async getAll(req: AuthenticatedRequest, res: Response): Promise<void> {
+    try {
+      const { projectId } = req.params;
+      const userId = req.user?.id;
 
-    const templates = await service.getAll(projectId);
-    res.json(templates);
+      if (!projectId || !userId) {
+        res.status(400).json({ message: "projectId and user are required" });
+        return;
+      }
+
+      const templates = await service.getAll(projectId, userId);
+      res.json(templates);
+    } catch (error) {
+      console.error('Error fetching templates:', error);
+      res.status(500).json({ message: 'Failed to fetch templates' });
+    }
   }
 
-  static async delete(req: Request, res: Response): Promise<void> {
-    const { id, projectId } = req.params;
-    if (!id || !projectId) {
-      res.status(400).json({ message: "Missing templateId or projectId" });
-      return;
-    }
+  // DELETE a specific template
+  static async delete(req: AuthenticatedRequest, res: Response): Promise<void> {
+    try {
+      const { id, projectId } = req.params;
+      const userId = req.user?.id;
 
-    await service.delete(id, projectId);
-    res.sendStatus(204);
+      if (!id || !projectId || !userId) {
+        res.status(400).json({ message: "Missing templateId, projectId, or user" });
+        return;
+      }
+
+      await service.delete(id, projectId, userId);
+      res.sendStatus(204);
+    } catch (error) {
+      console.error('Error deleting template:', error);
+      res.status(500).json({ message: 'Failed to delete template' });
+    }
   }
 }

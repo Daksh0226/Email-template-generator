@@ -1,43 +1,73 @@
-import { Request, Response } from 'express';
+// src/controllers/ProjectController.ts
+import { Response } from 'express';
+import { AuthenticatedRequest } from '../middleware/auth';
 import { ProjectService } from '../services/ProjectService';
 
-const service = new ProjectService();
+const projectService = new ProjectService();
 
 export class ProjectController {
-  static async create(req: Request, res: Response) {
-    const { name, userId } = req.body;
+  static async create(req: AuthenticatedRequest, res: Response): Promise<void> {
+    try {
+      const { name } = req.body;
 
-    if (!name || !userId) {
-      res.status(400).json({ message: 'Project name and userId are required' });
-      return;
+      if (!name) {
+        res.status(400).json({ message: "Project name is required." });
+        return;
+      }
+
+      if (!req.user?.id || !req.user?.name) {
+        res.status(401).json({ message: "User not authenticated." });
+        return;
+      }
+
+      const project = await projectService.create({
+        name,
+        _userInfo: {
+          id: req.user.id,
+          name: req.user.name,
+        },
+      });
+
+      res.status(201).json(project);
+    } catch (error) {
+      console.error('Error creating project:', error);
+      res.status(500).json({ message: 'Failed to create project' });
     }
-
-    const project = await service.create({ name, userId });
-    res.status(201).json(project);
   }
 
-  static async getAll(req: Request, res: Response) {
-    const { userId } = req.body;
+  static async getAll(req: AuthenticatedRequest, res: Response): Promise<void> {
+    try {
+      const userId = req.user?.id;
 
-    if (!userId) {
-      res.status(400).json({ message: 'userId is required' });
-      return;
+      if (!userId) {
+        res.status(401).json({ message: "User not authenticated." });
+        return;
+      }
+
+      const projects = await projectService.getAll(userId);
+      res.status(200).json(projects);
+    } catch (error) {
+      console.error('Error fetching projects:', error);
+      res.status(500).json({ message: 'Failed to fetch projects' });
     }
-
-    const projects = await service.getAll(userId);
-    res.json(projects);
   }
 
-  static async delete(req: Request, res: Response) {
-    const { id } = req.params;
-    const { userId } = req.body;
+  static async delete(req: AuthenticatedRequest, res: Response): Promise<void> {
+    try {
+      const projectId = req.params.id;
+      const userId = req.user?.id;
 
-    if (!id || !userId) {
-      res.status(400).json({ message: 'Project ID and userId are required' });
-      return;
+      if (!projectId || !userId) {
+        res.status(400).json({ message: "Project ID or user not provided" });
+        return;
+      }
+
+      const deleted = await projectService.delete(projectId, userId);
+
+      res.status(200).json({ message: 'Project deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting project:', error);
+      res.status(500).json({ message: 'Failed to delete project' });
     }
-
-    await service.delete(id, userId);
-    res.sendStatus(204);
   }
 }

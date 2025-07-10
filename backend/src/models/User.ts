@@ -12,9 +12,7 @@ const userSchema = new mongoose.Schema<IUser>({
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
   createdBy: { type: String },
-  createdAt: { type: Date, default: Date.now },
   updatedBy: { type: String },
-  updatedAt: { type: Date }
 });
 
 export default mongoose.model<IUser>('User', userSchema);

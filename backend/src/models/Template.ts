@@ -1,5 +1,6 @@
-import mongoose, { Document } from 'mongoose';
+import mongoose from 'mongoose';
 import { IBaseDocument } from './BaseDocument';
+import { AuditPlugin } from '../plugins/AuditPlugin';
 
 export interface ITemplate extends IBaseDocument {
   title: string;
@@ -8,8 +9,12 @@ export interface ITemplate extends IBaseDocument {
   cc?: string[];
   bcc?: string[];
   body: string;
-  attachments?: string[]; 
+  attachments?: string[];
   projectId: string;
+  userId?: string;
+  createdBy?: string;
+  updatedBy?: string;
+
 }
 
 const templateSchema = new mongoose.Schema<ITemplate>({
@@ -21,10 +26,12 @@ const templateSchema = new mongoose.Schema<ITemplate>({
   body: { type: String, required: true },
   attachments: [{ type: String }],
   projectId: { type: String, required: true },
-  createdBy: { type: String },
-  createdAt: { type: Date, default: Date.now },
-  updatedBy: { type: String },
-  updatedAt: { type: Date }
+  userId: { type: String }, // Owner of the template
+  createdBy: { type: String }, // User who created the template
+  updatedBy: { type: String } // User who last updated the template
 }, { timestamps: true });
+
+// ✅ Automatically adds: userId, createdBy, updatedBy, createdAt, updatedAt
+AuditPlugin.apply(templateSchema);
 
 export default mongoose.model<ITemplate>('Template', templateSchema);

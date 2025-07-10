@@ -1,18 +1,24 @@
-import mongoose, { Document } from 'mongoose';
+import mongoose from 'mongoose';
+import { AuditPlugin } from '../plugins/AuditPlugin';
 import { IBaseDocument } from './BaseDocument';
+import { time } from 'console';
 
 export interface IProject extends IBaseDocument {
   name: string;
-  userId: string;
+  userId?: string;
+  createdBy?: string;
+  updatedBy?: string;
+
 }
 
 const projectSchema = new mongoose.Schema<IProject>({
   name: { type: String, required: true },
-  userId: { type: String, required: true },
-  createdBy: { type: String },
-  createdAt: { type: Date, default: Date.now },
-  updatedBy: { type: String },
-  updatedAt: { type: Date }
-}, { timestamps: true });
+  userId: { type: String }, // Owner of the project
+  createdBy: { type: String }, // User who created the project
+  updatedBy: { type: String }, // User who last updated the project
+}, { timestamps: true }); // Automatically adds createdAt and updatedAt fields
+
+// Apply the OOP-style audit plugin
+AuditPlugin.apply(projectSchema);
 
 export default mongoose.model<IProject>('Project', projectSchema);
