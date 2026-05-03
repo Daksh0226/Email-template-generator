@@ -9,12 +9,23 @@ export interface ITemplate extends IBaseDocument {
   cc?: string[];
   bcc?: string[];
   body: string;
-  attachments?: string[];
+  bodyType?: 'html' | 'text';
+  attachments?: {
+    filename: string;
+    path: string;
+    size: number;
+    type: string;
+  }[];
+  images?: {
+    filename: string;
+    path: string;
+    alt?: string;
+    size: number;
+  }[];
   projectId: string;
   userId?: string;
   createdBy?: string;
   updatedBy?: string;
-
 }
 
 const templateSchema = new mongoose.Schema<ITemplate>({
@@ -24,7 +35,19 @@ const templateSchema = new mongoose.Schema<ITemplate>({
   cc: [{ type: String }],
   bcc: [{ type: String }],
   body: { type: String, required: true },
-  attachments: [{ type: String }],
+  bodyType: { type: String, enum: ['html', 'text'], default: 'html' },
+  attachments: [{
+    filename: { type: String, required: true },
+    path: { type: String, required: true },
+    size: { type: Number, required: true },
+    type: { type: String, required: true }
+  }],
+  images: [{
+    filename: { type: String, required: true },
+    path: { type: String, required: true },
+    alt: { type: String },
+    size: { type: Number, required: true }
+  }],
   projectId: { type: String, required: true },
   userId: { type: String }, // Owner of the template
   createdBy: { type: String }, // User who created the template

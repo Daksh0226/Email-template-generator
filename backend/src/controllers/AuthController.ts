@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { UserService } from '../services/UserService';
+import { AuthenticatedRequest } from '../middleware/auth';
 
 const userService = new UserService();
 
@@ -21,6 +22,20 @@ export class AuthController {
       res.json({ token });
     } catch (err: any) {
       res.status(401).json({ message: err.message || 'Login failed' });
+    }
+  }
+
+  static async getCurrentUser(req: AuthenticatedRequest, res: Response): Promise<void> {
+    try {
+      const user = await userService.findById(req.user!.id);
+      if (!user) {
+        res.status(404).json({ message: 'User not found' });
+        return;
+      }
+      const { password: _, ...userData } = user.toObject(); // exclude password
+      res.json(userData);
+    } catch (err: any) {
+      res.status(500).json({ message: err.message || 'Failed to get user info' });
     }
   }
 }

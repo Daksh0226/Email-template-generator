@@ -52,6 +52,53 @@ export class ProjectController {
     }
   }
 
+  static async update(req: AuthenticatedRequest, res: Response): Promise<void> {
+    try {
+      console.log('=== PROJECT UPDATE REQUEST ===');
+      console.log('Project ID:', req.params.id);
+      console.log('Request body:', req.body);
+      console.log('User:', req.user);
+      
+      const projectId = req.params.id;
+      const { name, description } = req.body;
+      const userId = req.user?.id;
+
+      if (!projectId || !userId) {
+        console.log('Missing projectId or userId');
+        res.status(400).json({ message: "Project ID or user not provided" });
+        return;
+      }
+
+      if (!name) {
+        console.log('Missing project name');
+        res.status(400).json({ message: "Project name is required." });
+        return;
+      }
+
+      console.log('Calling projectService.update with:', {
+        projectId,
+        userId,
+        name,
+        description
+      });
+
+      const updatedProject = await projectService.update(projectId, userId, {
+        name,
+        description,
+        _userInfo: {
+          id: req.user!.id,
+          name: req.user!.name,
+        },
+      });
+
+      console.log('Project updated successfully:', updatedProject);
+      res.status(200).json(updatedProject);
+    } catch (error) {
+      console.error('Error updating project:', error);
+      res.status(500).json({ message: 'Failed to update project' });
+    }
+  }
+
   static async delete(req: AuthenticatedRequest, res: Response): Promise<void> {
     try {
       const projectId = req.params.id;

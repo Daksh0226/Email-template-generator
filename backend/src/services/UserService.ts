@@ -47,4 +47,8 @@ export class UserService extends BaseService<IUser> {
   async delete(id: string, userId?: string): Promise<void> {
     await UserModel.deleteOne({ _id: id });
   }
+
+  async findById(id: string): Promise<IUser | null> {
+    return await UserModel.findById(id);
+  }
 }

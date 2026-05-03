@@ -9,22 +9,33 @@ export class TemplateController {
   // CREATE a new template inside a project
   static async create(req: AuthenticatedRequest, res: Response): Promise<void> {
     try {
+      console.log('Template creation request received');
+      console.log('Project ID:', req.params.projectId);
+      console.log('User:', req.user);
+      console.log('Request body:', req.body);
+
       const { projectId } = req.params;
       const user = req.user;
 
       if (!projectId || !user?.id || !user?.name) {
+        console.log('Missing required fields:', { projectId, userId: user?.id, userName: user?.name });
         res.status(400).json({ message: "projectId and user info are required" });
         return;
       }
 
-      const template = await service.create({
+      const templateData = {
         ...req.body,
         projectId,
         _userInfo: {
           id: user.id,
           name: user.name,
         },
-      });
+      };
+
+      console.log('Template data to create:', templateData);
+
+      const template = await service.create(templateData);
+      console.log('Template created successfully:', template);
 
       res.status(201).json(template);
     } catch (error) {

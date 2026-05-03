@@ -1,0 +1,329 @@
+/* QuillEditor.css - Comprehensive styling for React Quill with full toolbar visibility */
+
+/* Main container styling */
+.quill-editor-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.quill-editor-wrapper .ql-container {
+  border: none !important;
+  font-family: inherit !important;
+}
+
+/* Toolbar styling - Ensure full visibility */
+.quill-editor-wrapper .ql-toolbar {
+  border: none !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  padding: 12px 16px !important;
+  background: #f9fafb !important;
+  border-top-left-radius: 0.5rem !important;
+  border-top-right-radius: 0.5rem !important;
+  position: relative !important;
+  z-index: 10 !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  min-height: 44px !important;
+}
+
+/* Toolbar button groups */
+.quill-editor-wrapper .ql-toolbar .ql-formats {
+  margin-right: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+}
+
+.quill-editor-wrapper .ql-toolbar .ql-formats:last-child {
+  margin-right: 0 !important;
+}
+
+/* Individual toolbar buttons */
+.quill-editor-wrapper .ql-toolbar button {
+  margin: 0 !important;
+  padding: 6px !important;
+  border-radius: 4px !important;
+  transition: all 0.2s ease !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #374151 !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.quill-editor-wrapper .ql-toolbar button:hover {
+  background-color: #e5e7eb !important;
+  border-color: #d1d5db !important;
+}
+
+.quill-editor-wrapper .ql-toolbar button.ql-active {
+  background-color: #3b82f6 !important;
+  color: white !important;
+  border-color: #2563eb !important;
+}
+
+/* Dropdown selectors */
+.quill-editor-wrapper .ql-toolbar .ql-picker {
+  color: #374151 !important;
+  margin: 0 2px !important;
+}
+
+.quill-editor-wrapper .ql-toolbar .ql-picker-label {
+  border: 1px solid transparent !important;
+  border-radius: 4px !important;
+  padding: 6px 8px !important;
+  transition: all 0.2s ease !important;
+  background: transparent !important;
+  min-width: 60px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.quill-editor-wrapper .ql-toolbar .ql-picker-label:hover {
+  background-color: #e5e7eb !important;
+  border-color: #d1d5db !important;
+}
+
+.quill-editor-wrapper .ql-toolbar .ql-picker.ql-expanded .ql-picker-label {
+  background-color: #3b82f6 !important;
+  color: white !important;
+  border-color: #2563eb !important;
+}
+
+/* Dropdown options */
+.quill-editor-wrapper .ql-picker-options {
+  background: white !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 0.375rem !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  z-index: 1000 !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+  padding: 4px !important;
+  margin-top: 2px !important;
+}
+
+.quill-editor-wrapper .ql-picker-item {
+  padding: 8px 12px !important;
+  border-radius: 4px !important;
+  transition: background-color 0.2s ease !important;
+  cursor: pointer !important;
+}
+
+.quill-editor-wrapper .ql-picker-item:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.quill-editor-wrapper .ql-picker-item.ql-selected {
+  background-color: #3b82f6 !important;
+  color: white !important;
+}
+
+/* Editor content area */
+.quill-editor-wrapper .ql-editor {
+  padding: 16px !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+  color: #374151 !important;
+  border-bottom-left-radius: 0.5rem !important;
+  border-bottom-right-radius: 0.5rem !important;
+  background: white !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Placeholder styling */
+.quill-editor-wrapper .ql-editor.ql-blank::before {
+  color: #9ca3af !important;
+  font-style: italic !important;
+  left: 16px !important;
+  right: 16px !important;
+  font-size: 16px !important;
+}
+
+/* Focus states */
+.quill-editor-wrapper .ql-editor:focus {
+  outline: none !important;
+}
+
+.quill-editor-wrapper:focus-within {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Custom scrollbar for editor content */
+.quill-editor-wrapper .ql-editor::-webkit-scrollbar {
+  width: 8px;
+}
+
+.quill-editor-wrapper .ql-editor::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.quill-editor-wrapper .ql-editor::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.quill-editor-wrapper .ql-editor::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Color picker styling */
+.quill-editor-wrapper .ql-color .ql-picker-options,
+.quill-editor-wrapper .ql-background .ql-picker-options {
+  width: 168px !important;
+  padding: 8px !important;
+}
+
+.quill-editor-wrapper .ql-color .ql-picker-item,
+.quill-editor-wrapper .ql-background .ql-picker-item {
+  width: 20px !important;
+  height: 20px !important;
+  margin: 2px !important;
+  border-radius: 3px !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+/* Link tooltip styling */
+.quill-editor-wrapper .ql-tooltip {
+  background: white !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 0.375rem !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+  padding: 8px 12px !important;
+  z-index: 1001 !important;
+}
+
+.quill-editor-wrapper .ql-tooltip input {
+  border: 1px solid #d1d5db !important;
+  border-radius: 4px !important;
+  padding: 6px 8px !important;
+  font-size: 14px !important;
+}
+
+.quill-editor-wrapper .ql-tooltip a {
+  background: #3b82f6 !important;
+  color: white !important;
+  border-radius: 4px !important;
+  padding: 6px 12px !important;
+  text-decoration: none !important;
+  font-size: 14px !important;
+  margin-left: 8px !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .quill-editor-wrapper .ql-toolbar {
+    padding: 8px 12px !important;
+    flex-wrap: wrap !important;
+    min-height: auto !important;
+  }
+  
+  .quill-editor-wrapper .ql-toolbar button {
+    width: 28px !important;
+    height: 28px !important;
+    padding: 4px !important;
+  }
+  
+  .quill-editor-wrapper .ql-toolbar .ql-picker-label {
+    min-width: 50px !important;
+    height: 28px !important;
+    padding: 4px 6px !important;
+    font-size: 12px !important;
+  }
+  
+  .quill-editor-wrapper .ql-editor {
+    padding: 12px !important;
+    font-size: 14px !important;
+  }
+  
+  .quill-editor-wrapper .ql-editor.ql-blank::before {
+    font-size: 14px !important;
+    left: 12px !important;
+    right: 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .quill-editor-wrapper .ql-toolbar {
+    padding: 6px 8px !important;
+  }
+  
+  .quill-editor-wrapper .ql-toolbar button {
+    width: 24px !important;
+    height: 24px !important;
+    padding: 2px !important;
+  }
+  
+  .quill-editor-wrapper .ql-toolbar .ql-picker-label {
+    min-width: 40px !important;
+    height: 24px !important;
+    padding: 2px 4px !important;
+    font-size: 11px !important;
+  }
+  
+  .quill-editor-wrapper .ql-editor {
+    padding: 8px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Ensure no clipping or overflow issues */
+.quill-container {
+  position: relative !important;
+  overflow: visible !important;
+  z-index: 1 !important;
+}
+
+.quill-editor-custom {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .quill-editor-wrapper .ql-toolbar {
+    border-bottom: 2px solid #000 !important;
+  }
+  
+  .quill-editor-wrapper .ql-toolbar button {
+    border: 1px solid #666 !important;
+  }
+  
+  .quill-editor-wrapper .ql-toolbar button:hover {
+    border-color: #000 !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .quill-editor-wrapper .ql-toolbar {
+    background: #374151 !important;
+    border-bottom-color: #4b5563 !important;
+  }
+  
+  .quill-editor-wrapper .ql-toolbar button {
+    color: #f9fafb !important;
+  }
+  
+  .quill-editor-wrapper .ql-toolbar button:hover {
+    background-color: #4b5563 !important;
+  }
+  
+  .quill-editor-wrapper .ql-editor {
+    background: #1f2937 !important;
+    color: #f9fafb !important;
+  }
+  
+  .quill-editor-wrapper .ql-editor.ql-blank::before {
+    color: #9ca3af !important;
+  }
+}
